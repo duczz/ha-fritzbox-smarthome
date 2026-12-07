@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-07
+
 ### Bugfixes
 
 #### `config_flow.py` — discovery no longer replaces a configured hostname
