@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Bugfixes
+
+#### `config_flow.py` — discovery no longer replaces a configured hostname
+- **Problem:** SSDP discovery of an already configured box rewrote a plain-http entry such as `http://fritz.box` to the discovered address.
+- **Fix:** Based on upstream (home-assistant/core #186029): the address is only updated when both the stored and the discovered host are IP addresses.
+
+### Housekeeping
+- Upstream sync check: the job now fails on HTTP errors instead of saving the error page as a snapshot.
+
 ## [1.0.8] - 2026-10-19
 
 ### Bugfixes

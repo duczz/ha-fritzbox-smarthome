@@ -34,7 +34,8 @@ jobs:
           DIFF_BODY=""
 
           for f in "${FILES[@]}"; do
-            curl -sL "$BASE_URL/$f" -o "/tmp/upstream/$f"
+            # -f: fail the job on HTTP errors (e.g. 429) instead of saving the error page
+            curl -fsSL --retry 5 --retry-delay 10 "$BASE_URL/$f" -o "/tmp/upstream/$f"
             # Store as .txt to prevent Hassfest/HACS from scanning snapshot files
             SNAPSHOT="$SNAPSHOT_DIR/${f}.txt"
 
