@@ -292,6 +292,26 @@ async def test_ssdp_follows_changed_ip_for_http_entry(
     assert entry.data[CONF_HOST] == "http://192.168.178.5:8080"
 
 
+@pytest.mark.parametrize(
+    ("stored", "location"),
+    [
+        ("http://fritz.box", "http://192.168.178.5:49000/igddesc.xml"),
+        ("http://192.168.178.1", "http://fritz.box:49000/igddesc.xml"),
+    ],
+)
+async def test_ssdp_only_rewrites_ip_with_ip(
+    hass: HomeAssistant, fritz: MagicMock, stored: str, location: str
+) -> None:
+    """A configured hostname is kept, and an IP is not replaced by a hostname."""
+    entry = _entry(stored, unique_id="box-1")
+    entry.add_to_hass(hass)
+
+    result = await _start_ssdp(hass, location)
+
+    assert result["reason"] == "already_configured"
+    assert entry.data[CONF_HOST] == stored
+
+
 async def test_ssdp_does_not_rewrite_https_entry(
     hass: HomeAssistant, fritz: MagicMock
 ) -> None:

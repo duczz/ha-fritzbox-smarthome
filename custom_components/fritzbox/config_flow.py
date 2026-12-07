@@ -65,6 +65,15 @@ RESULT_SUCCESS = "success"
 RETRYABLE_RESULTS = (RESULT_INVALID_AUTH, RESULT_SSL_ERROR)
 
 
+def _is_ip(host: str | None) -> bool:
+    """Return True if host is an IP address."""
+    try:
+        ipaddress.ip_address(host or "")
+    except ValueError:
+        return False
+    return True
+
+
 class FritzboxConfigFlow(ConfigFlow, domain=DOMAIN):
     """Handle a AVM FRITZ!SmartHome config flow."""
 
@@ -174,8 +183,9 @@ class FritzboxConfigFlow(ConfigFlow, domain=DOMAIN):
     def _discovery_updates(self, uuid: str, host: str) -> dict[str, str] | None:
         """Return the host update for an already known box, if one is safe.
 
-        Only plain-http entries follow a changed address. Moving an https entry
-        to the discovered IP would break certificate verification.
+        Only plain-http entries follow a changed address, and only from one IP
+        to another: a configured hostname is kept. Moving an https entry to the
+        discovered IP would break certificate verification.
         """
         entry = self.hass.config_entries.async_entry_for_domain_unique_id(DOMAIN, uuid)
         if entry is None:
@@ -184,7 +194,7 @@ class FritzboxConfigFlow(ConfigFlow, domain=DOMAIN):
             stored = URL(normalize_url(entry.data[CONF_HOST]))
         except (KeyError, ValueError):
             return None
-        if stored.scheme != "http":
+        if stored.scheme != "http" or not (_is_ip(stored.host) and _is_ip(host)):
             return None
         return {CONF_HOST: str(stored.with_host(host).origin())}
 
