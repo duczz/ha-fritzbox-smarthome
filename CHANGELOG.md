@@ -2,25 +2,26 @@
 
 ## [Unreleased]
 
+## [1.0.9] - 2026-12-08
+
+### Breaking changes
+- The minimum Home Assistant version is now 2026.11.0. On older versions, stay on 1.0.8.
+
+### Features
+- New actions `fritzbox.set_window_open` and `fritzbox.set_window_close` for thermostats, taken from upstream (not yet part of a Home Assistant release). (`services.py`, `climate.py`)
+
 ### Bugfixes
 
 #### `climate.py` — no more deprecation warnings on Home Assistant 2026.11
 - **Problem:** Home Assistant 2026.11 renamed the climate temperature properties. The old names log a warning and stop working in 2027.11.
 - **Fix:** Based on upstream: the thermostat uses `_attr_native_temperature_unit`, `native_current_temperature` and `native_target_temperature`.
 
-### Breaking changes
-- The minimum Home Assistant version is now 2026.11.0, because older versions do not know the new names. On older versions, stay on 1.0.9.
-
-## [1.0.9] - 2026-12-07
-
-### Bugfixes
-
 #### `config_flow.py` — discovery no longer replaces a configured hostname
 - **Problem:** SSDP discovery of an already configured box rewrote a plain-http entry such as `http://fritz.box` to the discovered address.
 - **Fix:** Based on upstream (home-assistant/core #186029): the address is only updated when both the stored and the discovered host are IP addresses.
 
 ### Housekeeping
-- Upstream sync check: the job now fails on HTTP errors instead of saving the error page as a snapshot.
+- Upstream sync check: the job now fails on HTTP errors instead of saving the error page as a snapshot, and also watches `services.py` and `services.yaml`.
 
 ## [1.0.8] - 2026-10-19
 

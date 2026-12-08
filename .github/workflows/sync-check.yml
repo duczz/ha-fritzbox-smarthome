@@ -24,7 +24,8 @@ jobs:
             "__init__.py" "binary_sensor.py" "button.py" "climate.py"
             "config_flow.py" "const.py" "coordinator.py" "cover.py"
             "diagnostics.py" "entity.py" "icons.json" "light.py" "manifest.json"
-            "model.py" "sensor.py" "strings.json" "switch.py"
+            "model.py" "sensor.py" "services.py" "services.yaml" "strings.json"
+            "switch.py"
           )
 
           mkdir -p "$SNAPSHOT_DIR"

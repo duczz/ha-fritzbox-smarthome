@@ -120,5 +120,21 @@
     "manual_switching_disabled": {
       "message": "Can't toggle switch while manual switching is disabled for the device."
     }
+  },
+  "services": {
+    "set_window_close": {
+      "name": "Notify closed window",
+      "description": "Notify the device about a closed window, taking over the internal detection."
+    },
+    "set_window_open": {
+      "name": "Notify open window",
+      "description": "Notify the device about an open window, taking over the internal detection.",
+      "fields": {
+        "duration": {
+          "name": "Window open duration",
+          "description": "Duration that the device will assume an open window. Afterwards the device will return to normal schedule. At most 24h."
+        }
+      }
+    }
   }
 }

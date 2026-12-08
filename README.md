@@ -16,13 +16,15 @@
 
 This fork of the official Home Assistant [FRITZ!SmartHome integration][ha-url] fixes several upstream bugs that affect reliability in real-world use — including session handling, connection recovery, and edge-case device states.
 
+<p align="center">🚀 <a href="#installation">Installation</a> · ⚙️ <a href="#configuration">Configuration</a> · 📜 <a href="CHANGELOG.md">Changelog</a></p>
+
 ## 🔌 Supported Platforms
 
 | Platform | Description |
 |---|---|
 | 🚨 `binary_sensor` | Alarm, window open, holiday/summer mode, battery low, lock state |
 | 🔘 `button` | Apply FRITZ!SmartHome templates |
-| 🌡️ `climate` | Control FRITZ!DECT thermostats (target temp, eco/comfort/boost/off) |
+| 🌡️ `climate` | Control FRITZ!DECT thermostats (target temp, eco/comfort/boost/off, window-open actions) |
 | 🪟 `cover` | Control FRITZ!DECT blinds and shutters |
 | 💡 `light` | Control FRITZ!DECT smart bulbs (on/off, brightness, color, color temp) |
 | 📊 `sensor` | Temperature, humidity, battery, power, voltage, current, energy, schedule |
@@ -63,6 +65,25 @@ This fork of the official Home Assistant [FRITZ!SmartHome integration][ha-url] f
 
 ---
 
+## 🪟 Window-open actions
+
+Report your own window contact to a thermostat, for example from an automation:
+
+| Action | Effect |
+|---|---|
+| `fritzbox.set_window_open` | The thermostat assumes an open window for `duration` seconds (1 to 86400), then returns to its schedule |
+| `fritzbox.set_window_close` | Ends the window-open state |
+
+```yaml
+action: fritzbox.set_window_open
+target:
+  entity_id: climate.living_room
+data:
+  duration: 600
+```
+
+---
+
 ## ✅ Requirements
 
 - Home Assistant **2026.11.0** or newer
@@ -70,6 +91,8 @@ This fork of the official Home Assistant [FRITZ!SmartHome integration][ha-url] f
 - **Smart Home** must be enabled in the FRITZ!Box UI
 
 ---
+
+<a id="installation"></a>
 
 ## 🚀 Installation
 
@@ -83,13 +106,15 @@ This fork of the official Home Assistant [FRITZ!SmartHome integration][ha-url] f
 
 ### Manual
 
-1. Copy all `.py`, `.json` files and the `translations/` folder into:
+1. Copy all `.py`, `.json`, `.yaml` files and the `translations/` folder into:
    ```
    <config>/custom_components/fritzbox/
    ```
 2. Restart Home Assistant
 
 ---
+
+<a id="configuration"></a>
 
 ## ⚙️ Configuration
 
