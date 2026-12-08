@@ -65,7 +65,7 @@ This fork of the official Home Assistant [FRITZ!SmartHome integration][ha-url] f
 
 ## ✅ Requirements
 
-- Home Assistant **2025.3.0** or newer
+- Home Assistant **2026.11.0** or newer
 - A FRITZ!Box with FRITZ!SmartHome support
 - **Smart Home** must be enabled in the FRITZ!Box UI
 
@@ -170,7 +170,7 @@ Pull requests are welcome. For larger changes, please open an issue first to dis
 
 [hacs-badge]: https://img.shields.io/badge/HACS-Custom-orange.svg?style=for-the-badge&logo=homeassistantcommunitystore&logoColor=white
 [hacs-url]: https://hacs.xyz
-[ha-badge]: https://img.shields.io/badge/Home%20Assistant-2025.3+-41BDF5.svg?style=for-the-badge&logo=homeassistant&logoColor=white
+[ha-badge]: https://img.shields.io/badge/Home%20Assistant-2026.11+-41BDF5.svg?style=for-the-badge&logo=homeassistant&logoColor=white
 [ha-url]: https://www.home-assistant.io/integrations/fritzbox
 [version-badge]: https://img.shields.io/badge/version-1.0.9-22c55e.svg?style=for-the-badge&logo=github&logoColor=white
 [release-url]: https://github.com/duczz/ha-fritzbox-smarthome/releases

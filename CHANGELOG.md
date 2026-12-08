@@ -2,6 +2,15 @@
 
 ## [Unreleased]
 
+### Bugfixes
+
+#### `climate.py` — no more deprecation warnings on Home Assistant 2026.11
+- **Problem:** Home Assistant 2026.11 renamed the climate temperature properties. The old names log a warning and stop working in 2027.11.
+- **Fix:** Based on upstream: the thermostat uses `_attr_native_temperature_unit`, `native_current_temperature` and `native_target_temperature`.
+
+### Breaking changes
+- The minimum Home Assistant version is now 2026.11.0, because older versions do not know the new names. On older versions, stay on 1.0.9.
+
 ## [1.0.9] - 2026-12-07
 
 ### Bugfixes
