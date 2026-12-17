@@ -104,6 +104,9 @@ data:
 4. Search for **FRITZ!SmartHome** and install
 5. Restart Home Assistant
 
+> [!NOTE]
+> This integration uses the domain `fritzbox` and replaces the built-in FRITZ!SmartHome integration. Since Home Assistant 2026.11, the **Marketplace** asks you to confirm this before it installs. While this integration is installed, you do not get updates of the built-in one. For the same reason it is not in the default catalog: add it as a custom repository.
+
 ### Manual
 
 1. Copy all `.py`, `.json`, `.yaml` files and the `translations/` folder into:
